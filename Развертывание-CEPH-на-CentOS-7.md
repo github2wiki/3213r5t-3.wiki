@@ -48,7 +48,7 @@
 
 Подключаемся к серверу CentOS 7, с которого будем устанавливать Ceph. Это может быть одна из нод кластера или отдельный компьютер. **Все последующие команды выполняем с него.**
 
-### Установка Ceph-deploy
+## Установка Ceph-deploy
 
 Распространение Ceph на все узлы кластера происходит при помощи Ceph-deploy. Чтобы его установить, создаем следующий файл:
 
@@ -78,7 +78,7 @@ gpgkey=https://download.ceph.com/keys/release.asc
 
 `mv /etc/yum.repos.d/ceph.repo /etc/yum.repos.d/ceph-deploy.repo`
 
-### Установка Ceph и создание кластера на всех нодах 
+## Установка Ceph и создание кластера на всех нодах 
 
 Создаем рабочий каталог следующей командой:
 
@@ -105,3 +105,17 @@ ssh cluster31 'sudo yum update -y'
 ssh cluster32 'sudo yum update -y'
 ssh cluster33 'sudo yum update -y'
 ```
+
+## Настройка кластера Ceph
+
+### Создание и запуск мониторов
+
+Выполним начальную настройку сервера монитора Ceph:
+
+`ceph-deploy mon create-initial`
+
+### Подготовка дисков
+
+Диски, доступные на сервере можно посмотреть следующей командой:
+
+`ceph-deploy disk list cluster31 cluster32 cluster33`
