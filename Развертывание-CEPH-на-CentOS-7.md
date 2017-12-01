@@ -63,11 +63,11 @@
 ```
 [ceph-noarch]
 name=Ceph noarch packages
-baseurl= http://download.ceph.com/rpm-luminous/el7/noarch/
+baseurl=http://download.ceph.com/rpm-luminous/el7/noarch
 enabled=1
 gpgcheck=1
 type=rpm-md
-gpgkey=https://download.ceph.com/keys/release.asc
+gpgkey=https://download.ceph.com/keys/release.asc" >> /etc/yum.repos.d/ceph.repo
 ```
 
 Обновляем список пакетов:
