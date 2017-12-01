@@ -96,11 +96,11 @@ gpgkey=https://download.ceph.com/keys/release.asc" >> /etc/yum.repos.d/ceph.repo
 
 Создаем новый кластер
 
-`ceph-deploy new cluster31 cluster32 cluster33`
+`ceph-deploy new --cluster-network 172.17.3.0/24 --public-network 172.17.2.0/24 cluster31 cluster32 cluster33`
 
 Устанавливаем Ceph на все узлы кластера:
 
-`ceph-deploy install cluster31 cluster32 cluster33`
+`ceph-deploy install --release luminous cluster31 cluster32 cluster33`
 
 Так как ceph-deploy не всегда устанавливает свежую версию ceph, обновим каждую ноду:
 
@@ -109,6 +109,8 @@ ssh cluster31 'sudo yum update -y'
 ssh cluster32 'sudo yum update -y'
 ssh cluster33 'sudo yum update -y'
 ```
+
+# **'ceph-deploy osd create cluster31:vdb cluster31:vdc cluster31:vdd cluster32:vdb cluster32:vdc cluster32:vdd cluster33:vdb cluster33:vdc cluster33:vdd'**
 
 ## Настройка кластера Ceph
 
