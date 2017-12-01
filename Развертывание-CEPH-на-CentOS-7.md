@@ -17,6 +17,10 @@
 
 `sudo firewall-cmd --zone=public --add-port=6800-7300/tcp --permanent `
 
+`sudo firewall-cmd --zone=public --add-service=ceph-mon --permanent`
+
+`sudo firewall-cmd --zone=public --add-service=ceph --permanent`
+
 Чтобы изменения вступили в силу, вводим команду:
 
 `sudo firewall-cmd --reload`
