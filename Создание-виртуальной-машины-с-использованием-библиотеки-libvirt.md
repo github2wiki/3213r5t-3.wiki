@@ -62,10 +62,15 @@ Pool images started
 [источник(2)](https://www.server-world.info/en/note?os=CentOS_7&p=kvm&f=6)
 
 _Installing Spice_
+
 _1. If you have a KVM Virtual Machine that is currently using VNC as the console (the old default), after upgrading to version 0.9.4-23 (or higher) for libvirt, install the following RPMS on the host: _
+
 _# yum install spice-server spice-client spice-protocol_
+
 _With CentOS 6.3 and later, you may also want to install virt-viewer. _
+
 _2. If the host machine is a fully graphical install, you might also want to install the following optional RPMS: _
+
 _yum install cairo-spice ffmpeg-spice-libs ngspice pixman-spice spice-glib spice-gtk spice-gtk-python spice-gtk-tools spice-xpi_
 
 
