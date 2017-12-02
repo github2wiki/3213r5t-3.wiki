@@ -112,10 +112,10 @@ ssh cluster33 'sudo yum update -y'
 
 
 
-
 # РЕДАКТ
-**ceph-deploy osd create cluster31:vdb cluster31:vdc cluster31:vdd cluster32:vdb cluster32:vdc cluster32:vdd cluster33:vdb cluster33:vdc cluster33:vdd**
-**был gateway 172.17.2.1. теперь все eth1 в 3подсеть**
+`ceph-deploy osd create cluster31:vdb cluster31:vdc cluster31:vdd cluster32:vdb cluster32:vdc cluster32:vdd cluster33:vdb cluster33:vdc cluster33:vdd`
+
+
 
 ## Настройка кластера Ceph
 
