@@ -121,7 +121,5 @@ _yum install cairo-spice ffmpeg-spice-libs ngspice pixman-spice spice-glib spice
 
 `sudo virsh list --all`
 
-Вывод должен быть примерно таким:
-
-![](https://ibb.co/jSQssw)
+![Вывод должен быть примерно таким.](https://ibb.co/jSQssw)
 
