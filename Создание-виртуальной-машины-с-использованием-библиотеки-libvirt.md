@@ -121,5 +121,65 @@ _yum install cairo-spice ffmpeg-spice-libs ngspice pixman-spice spice-glib spice
 
 `sudo virsh list --all`
 
-![Вывод должен быть примерно таким.](https://ibb.co/jSQssw)
+Вывод должен быть примерно таким:
 
+![Вывод должен быть примерно таким.](https://image.ibb.co/iAFE5G/123.jpg)
+
+_Выключение ВМ:_
+`sudo virsh shutdown cluster31`
+
+_Запуск ВМ:_
+`sudo virsh start cluster31`
+
+## Работа с ВМ
+
+Монитрование образ установочного диска:
+
+`sudo virsh attach-disk cluster31 /var/lib/libvirt/boot/CentOS64minim.iso hda --type cdrom`
+
+Размонтирование образа:
+
+`sudo virsh change-media cluster31 hda --eject`
+
+### Подключаемся через SPICE 
+
+(установил на windows клиент с оф.сайта SPICE)
+spice://172.17.1.41:5900 пароль Cisco1!
+Устанавливаем Centos…
+
+### Сетевые настройки в ВМ
+
+На всех нодах настраиваем два интерфейса - eth0 и eth1 по следующему подобию:
+
+```
+eth0
+TYPE=Ethernet
+PROXY_METHOD=none
+BROWSER_ONLY=no
+BOOTPROTO=none
+NAME=eth0
+DEVICE=eth0
+ONBOOT=yes
+IPADDR=172.17.2.71
+PREFIX=24
+GATEWAY=172.17.2.1
+DNS1=172.17.1.10
+DOMAIN=recsds.spbgut.ru
+DEFROUTE=yes
+```
+```
+eth01
+TYPE=Ethernet
+PROXY_METHOD=none
+BROWSER_ONLY=no
+BOOTPROTO=none
+NAME=eth1
+DEVICE=eth1
+ONBOOT=yes
+IPADDR=172.17.3.71
+PREFIX=24
+GATEWAY=172.17.3.1
+DNS1=172.17.1.10
+DOMAIN=recsds.spbgut.ru
+DEFROUTE=yes
+```
