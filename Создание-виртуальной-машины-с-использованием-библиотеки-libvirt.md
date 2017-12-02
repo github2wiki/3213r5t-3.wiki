@@ -186,14 +186,17 @@ DEFROUTE=yes
 > **был gateway 172.17.2.1. теперь все eth1 в 3подсеть**
 
 
-> ИТОГО у меня:
+ИТОГО у меня:
 
 ```
 cluster31 - spice://172.17.1.41:5900 - cephadmin@172.17.2.71
+cluster31 - spice://172.17.1.41:5900 - cephadmin@172.17.3.71
 
-cluster31 - spice://172.17.1.41:5901 - cephadmin@172.17.2.72
+cluster32 - spice://172.17.1.41:5901 - cephadmin@172.17.2.72
+cluster32 - spice://172.17.1.41:5901 - cephadmin@172.17.3.72
 
-cluster31 - spice://172.17.1.41:5902 - cephadmin@172.17.2.75
+cluster33 - spice://172.17.1.41:5902 - cephadmin@172.17.2.75
+cluster33 - spice://172.17.1.41:5902 - cephadmin@172.17.3.75
 ```
 
 
