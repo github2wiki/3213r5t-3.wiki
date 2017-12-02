@@ -1,4 +1,4 @@
-# Установка средств виртуализации
+## Установка средств виртуализации
 
 Для настройки гипервизора KVM в CentOS 7 необходимо установить всего 
 несколько пакетов, которые не входят в базовую установку системы. 
@@ -24,7 +24,7 @@ kvm                   525259  1 kvm_intel
 
 `virsh sysinfo`
 
-# Создание хранилища для ВМ
+## Создание хранилища для ВМ
 
 Выполним команду для создания представления пула хранения данных:
 
@@ -51,12 +51,12 @@ storage inactive no
 Pool images started
 ```
 
-# Закидываем образ CentOS на сервер
+## Закидываем образ CentOS на сервер
 
 С помощью WinSCP (для Windows) по адресу `/var/lib/libvirt/boot/`
 Для доступа к `/boot` – потребуется root-права. (Как вариант, подключаться WinSCP из под root’a) .
 
-# Установка SPICE для подключения к ВМ 
+## Установка SPICE для подключения к ВМ 
 
 [источник(1)](https://www.server-world.info/en/note?os=CentOS_7&p=kvm&f=5)
 [источник(2)](https://www.server-world.info/en/note?os=CentOS_7&p=kvm&f=6)
@@ -73,4 +73,55 @@ _2. If the host machine is a fully graphical install, you might also want to ins
 
 _yum install cairo-spice ffmpeg-spice-libs ngspice pixman-spice spice-glib spice-gtk spice-gtk-python spice-gtk-tools spice-xpi_
 
+## Cоздание ВМ
+
+### Создаем вм
+```
+# sudo virt-install -n cluster31 \
+--ram 1024 --arch=x86_64 \
+--vcpus=1 --cpu host --check-cpu \
+--os-type linux --os-variant=rhel6 --boot cdrom,hd,menu=on \
+--hvm /
+--cdrom=/var/lib/libvirt/boot/CentOS64minim.iso \
+--disk pool=storage,size=30,bus=virtio \
+--disk pool=storage,size=20,bus=virtio \
+--disk pool=storage,size=20,bus=virtio \
+--disk pool=storage,size=20,bus=virtio \
+--network=bridge:br1 \
+--network=bridge:br2 \
+--graphics spice,listen=0.0.0.0,password=Cisco1! \
+--video qxl \
+--noautoconsole --watchdog default,action=reset --virt-type=kvm \
+--autostart
+```
+
+### Редактируем конфигурацию ВМ
+
+`sudo virsh edit cluster31`
+
+В появившемся тексте ищем строку с `"autoport"` (_для поиска в области за ползунком "поиск по фразе" осуществляется путёмм ввода символа "/" и фразой ,или "?" и фразой за ним, для поиска перед ползункомю. Пример:"/Смысл Жизни"_)и редактируем её.
+
+Изначальный вариант:
+
+`<graphics type='spice' autoport='yes' ...>`
+
+Конечный вариант для первой ВМ. Для оставшихся двух, к номеру порта прибавляем единицу:
+
+`<graphics type='spice' port='5900' autoport='no' ...>`
+
+Для того что бы к ВМ можно было поключиться нужно открыть порты 5900,5901,5902:
+
+`sudo firewall-cmd --zone=public --add-port=5900/tcp --permonent`
+
+`sudo firewall-cmd --zone=public --add-port=5901/tcp --permonent`
+
+`sudo firewall-cmd --zone=public --add-port=5902/tcp --permonent`
+
+Проверяем состояния ВМ:
+
+`sudo virsh list --all`
+
+Вывод должен быть примерно таким:
+
+![](https://ibb.co/jSQssw)
 
