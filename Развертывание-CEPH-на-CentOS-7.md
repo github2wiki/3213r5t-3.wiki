@@ -109,30 +109,72 @@ ssh cluster31 'sudo yum update -y'
 ssh cluster32 'sudo yum update -y'
 ssh cluster33 'sudo yum update -y'
 ```
-
-потом
+# Настройка кластера Ceph
 
 `ceph-deploy gatherkeys cluster31 cluster32 cluster33`
 
-далее 
-
-`ceph-deploy osd create cluster31:vdb cluster31:vdc cluster31:vdd cluster32:vdb cluster32:vdc cluster32:vdd cluster33:vdb cluster33:vdc cluster33:vdd`
-
-
-## Настройка кластера Ceph
-
-### Создание и запуск мониторов
+## Создание и запуск мониторов
 
 Выполним начальную настройку сервера монитора Ceph:
 
 `ceph-deploy mon create-initial`
 
-### Подготовка дисков
+## Подготовка дисков
 
 Диски, доступные на сервере можно посмотреть следующей командой:
 
-`ceph-deploy disk list cluster31 cluster32 cluster33`
+`ceph-deploy disk list cluster31`
 
+Удобнее, конечно, использовать `lsblk`.
+
+Готовим диски для использования их системой Ceph:
+
+`ceph-deploy osd create cluster31:vdb cluster31:vdc cluster31:vdd cluster32:vdb cluster32:vdc cluster32:vdd cluster33:vdb cluster33:vdc cluster33:vdd`
+
+_* в данном примере на каждом из серверов есть по два диска — sdb и sdc. Их мы и задействеум в качестве Ceph-хранилища._
+
+И активируем их:
+
+`ceph-deploy osd activate cluster31:vdb1 cluster31:vdc1 cluster31:vdd1 cluster32:vdb1 cluster32:vdc1 cluster32:vdd1 cluster33:vdb1 cluster33:vdc1 cluster33:vdd1`
+
+_* обратите внимание, что при активации мы уже добавляем 1 к дискам, так как в процессе подготовки система создает два раздела — 1 для данных, 2 для журнала._
+
+## Проверка работоспособности
+
+Для начала разрешим чтение файла ceph.client.admin.keyring:
+
+`sudo chmod +r /etc/ceph/ceph.client.admin.keyring`
+
+Смотрим состояние дисков OSD:
+
+`ceph osd tree`
+
+Состояние дисков должно быть up, например:
+
+```
+ID WEIGHT  TYPE NAME        UP/DOWN REWEIGHT PRIMARY-AFFINITY
+-1 0.01999 root default
+-2 0.01999     host server1
+ 0 0.00999         osd.0         up  1.00000          1.00000
+ 1 0.00999         osd.1         up  1.00000          1.00000
+```
+
+Смотрим состояние кластера:
+
+`ceph -s`
+
+Система должна показать, примерно следующее:
+
+```
+    cluster e67ce522-eb15-481e-8d8a-9448b5e31e04
+     health HEALTH_OK
+```
+
+_Очень часто отображается предупреждение clock skew detected. Это означает, что не на всех серверах синхронизировано время. На всех серверах выполните команду_
+
+`sudo ntpdate 172.16.4.11`
+
+и подождите около 15 минут.
 
 
 
