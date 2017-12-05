@@ -130,3 +130,15 @@ ssh cluster33 'sudo yum update -y'
 Диски, доступные на сервере можно посмотреть следующей командой:
 
 `ceph-deploy disk list cluster31 cluster32 cluster33`
+
+
+
+
+# Удалить Ceph-deploy:
+
+`ceph-deploy uninstall cluster31 cluster32 cluster33`
+
+`sudo yum remove ceph-deploy`
+
+` rm /ceph-admin`
+
